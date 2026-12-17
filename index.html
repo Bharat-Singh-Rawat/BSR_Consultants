@@ -25,7 +25,7 @@
   document.documentElement.dataset.theme = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 })();
 </script>
-<link rel="stylesheet" href="bsr.css?v=20261217e">
+<link rel="stylesheet" href="bsr.css?v=20261217f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -156,14 +156,29 @@
 <section class="section alt contact" id="contact">
   <div class="wrap">
     <h2>Tell us about your project.</h2>
-    <p>Useful to include: what you are trying to do, what is in the way, and when you need it.</p>
-    <a class="btn" href="mailto:info@bsr-consultants.com?subject=Project%20enquiry%20for%20BSR%20Consultants">Email BSR Consultants</a>
-    <p class="addr">info@bsr-consultants.com</p>
+    <p>Fill in the form, or write to <a href="mailto:info@bsr-consultants.com?subject=Project%20enquiry%20for%20BSR%20Consultants">info@bsr-consultants.com</a>.</p>
+    <form class="form" id="form" action="https://formsubmit.co/info@bsr-consultants.com" method="POST">
+      <input type="hidden" name="_subject" value="Project enquiry from bsr-consultants.com">
+      <input type="hidden" name="_template" value="table">
+      <label class="trap" aria-hidden="true">Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+      <label>Your name<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+      <label><span>Company <i>(optional)</i></span><input type="text" name="company" autocomplete="organization" maxlength="150"></label>
+      <label><span>When do you need it? <i>(optional)</i></span><input type="text" name="deadline" maxlength="100"></label>
+      <label class="wide"><span>What do you need help with?</span><select name="topic">
+        <option>Not sure yet</option><option>Engineering design</option><option>Physics and simulation</option><option>Environmental engineering</option><option>Instruments and testing</option><option>Software and data</option><option>Training and advice</option>
+      </select></label>
+      <label class="wide">Your project<textarea name="message" rows="5" maxlength="5000" aria-describedby="hint" required></textarea></label>
+      <p class="hint wide" id="hint">What are you trying to do, and what is in the way? Please leave out confidential details for now.</p>
+      <div class="wide"><button class="btn" type="submit">Send enquiry</button></div>
+      <p class="hint wide">Your message is delivered to us by FormSubmit, which keeps a copy for 30 days. We use your details only to reply to you.</p>
+    </form>
+    <p class="status" id="status" role="status" tabindex="-1"></p>
   </div>
 </section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 BSR Consultants</span><button type="button" id="theme">Switch to dark</button></div></footer>
-<script src="bsr.js?v=20261217e"></script>
+<script src="bsr.js?v=20261217f"></script>
 </body>
 </html>

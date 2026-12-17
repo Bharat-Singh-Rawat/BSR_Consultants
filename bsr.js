@@ -23,9 +23,29 @@
   });
   label();
 
+  /* enquiry form: sent through FormSubmit without leaving the page (without JavaScript it posts normally) */
+  var form = document.getElementById('form'), say = document.getElementById('status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(form)), btn = form.querySelector('button'), stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    d._replyto = d.email; btn.disabled = true; btn.textContent = 'Sending…'; say.textContent = '';
+    fetch(form.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d), signal: stop.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (String(r.success) !== 'true') throw new Error(r.message);
+        form.hidden = true; say.textContent = 'Thank you. Your enquiry has been sent, and we will reply by email.'; say.focus();
+      })
+      .catch(function () {   /* nothing typed is lost: offer the same text as an email */
+        var a = document.createElement('a'), body = 'Name: ' + d.name + '\nCompany: ' + d.company + '\nNeeded by: ' + d.deadline + '\nTopic: ' + d.topic + '\n\n' + d.message.slice(0, 1500);
+        a.href = 'mailto:info@bsr-consultants.com?subject=' + encodeURIComponent('Project enquiry for BSR Consultants') + '&body=' + encodeURIComponent(body); a.textContent = 'send it as an email';
+        say.textContent = 'Sorry, the form could not be sent. Please try again, or '; say.append(a, '.'); say.focus();
+      })
+      .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send enquiry'; });
+  });
+
   /* 3D models: fetched only when the visitor gets near them */
   var stage = document.getElementById('stage'), asked = false;
-  function models() { if (asked) return; asked = true; import('./models3d.js?v=20261217e').catch(function () { stage.classList.add('flat'); }); }
+  function models() { if (asked) return; asked = true; import('./models3d.js?v=20261217f').catch(function () { stage.classList.add('flat'); }); }
   document.querySelectorAll('[data-show]').forEach(function (a) { a.addEventListener('click', function () { stage.dataset.want = a.dataset.show; models(); }); });
   new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); models(); } }, { rootMargin: '500px' }).observe(stage);
 

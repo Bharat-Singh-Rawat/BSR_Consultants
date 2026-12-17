@@ -129,7 +129,22 @@ dd { margin-bottom: 18px; }
 /* contact + footer */
 .contact { text-align: center; }
 .contact p { color: var(--muted); font-size: 1.2rem; max-width: 32em; margin: 18px auto 30px; }
-.contact .addr { font-size: 1rem; margin: 18px auto 0; user-select: all; }
+.contact p a { color: var(--link); white-space: nowrap; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 720px; margin: 44px auto 0; padding: clamp(22px, 4vw, 40px); background: var(--card); border-radius: var(--radius); text-align: left; }
+.form label { display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; font-size: .95rem; font-weight: 500; color: var(--text); }
+.form i { font-style: normal; font-weight: 400; color: var(--muted); }
+.form .wide { grid-column: 1 / -1; }
+.form input, .form select, .form textarea { font: 400 17px/1.4 var(--sans); letter-spacing: -.01em; color: var(--text); background: var(--bg); border: 1px solid #86868b; border-radius: 12px; padding: 12px 14px; width: 100%; min-height: 50px; box-sizing: border-box; }
+.form select { appearance: none; padding-right: 40px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2386868b' stroke-width='1.8'/%3E%3C/svg%3E") right 16px center / 12px no-repeat; }
+.form textarea { resize: vertical; min-height: 130px; }
+.form :is(input, select, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.form .trap { display: none; }
+.form p.hint { font-size: .9rem; margin: -8px 0 0; max-width: none; }
+.form .btn { border: 0; font-family: inherit; cursor: pointer; }
+.form .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.contact .status { color: var(--text); margin: 26px auto 0; outline: 0; }
+.contact .status:empty { display: none; }
+@media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
 footer { border-top: 1px solid var(--line); padding: 14px 0; font-size: .85rem; color: var(--muted); }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; }
 footer button { font: inherit; color: var(--link); background: none; border: 0; padding: 12px 0; cursor: pointer; }
@@ -160,3 +175,4 @@ footer button { font: inherit; color: var(--link); background: none; border: 0; 
   .brand { font-size: 1.08rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+[hidden] { display: none !important; }
