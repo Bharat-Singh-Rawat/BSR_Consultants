@@ -25,7 +25,7 @@
   document.documentElement.dataset.theme = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 })();
 </script>
-<link rel="stylesheet" href="bsr.css">
+<link rel="stylesheet" href="bsr.css?v=20261217e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,12 +47,12 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas id="bottle" role="img" aria-label="Illustration: ions spiral along the field lines of a magnetic bottle and bounce between its two ends"></canvas>
   <div class="wrap">
     <h1>Engineering and physics, applied to your problem.</h1>
     <p class="pitch">BSR Consultants helps companies, start-ups and laboratories design, simulate, build and test.</p>
     <div class="ctas"><a class="btn" href="#contact">Discuss your project</a><a class="link" href="#projects">See completed projects</a></div>
   </div>
-  <canvas id="beam" role="img" aria-label="Illustration: a smooth flow parts around a solid disc and closes again behind it"></canvas>
 </section>
 
 <section class="section alt" id="services">
@@ -71,18 +71,18 @@
 
 <section class="section" id="projects">
   <div class="wrap">
-    <div class="head"><h2>Completed projects.</h2><p>Hardware and software our team members delivered in research laboratories and independent work.</p></div>
+    <div class="head"><h2>Completed projects.</h2><p>Hardware and software delivered in research laboratories and independent work.</p></div>
 
     <article class="feature">
       <div class="shot"><img src="img/hp-faraday-cup.webp" alt="Machined copper body and flange of the high-power beam sensor" width="1336" height="500"></div>
       <div class="copy">
         <p class="where">Pandit Deendayal Petroleum University, India</p>
-        <h3>Water-cooled 10 kW beam sensor</h3>
+        <h3>Water-cooled 10&nbsp;kW beam sensor</h3>
         <dl>
           <dt>The need</dt><dd>Measure a particle beam far more powerful than the existing sensor could survive.</dd>
           <dt>What was delivered</dt><dd>A copper sensor, known as a Faraday cup, with its cooling, shape and operating voltage worked out by simulation and analysis.</dd>
         </dl>
-        <a class="link" href="https://doi.org/10.1115/ICONE25-67589">Read the paper</a>
+        <span class="links"><a class="link" href="https://doi.org/10.1115/ICONE25-67589">Read the paper</a><a class="link" href="#models" data-show="hp-cup">See it in 3D</a></span>
       </div>
     </article>
 
@@ -95,19 +95,38 @@
           <dt>The need</dt><dd>Predict how a complex machine will behave without using up time on the real one.</dd>
           <dt>What was delivered</dt><dd>Fast models that combine physics and machine learning, with an interactive 3D view of the machine.</dd>
         </dl>
-        <a class="link" href="https://bharat-singh-rawat.github.io/AEgIS_Digital_Twin/">Open the twin</a>
+        <span class="links"><a class="link" href="https://bharat-singh-rawat.github.io/AEgIS_Digital_Twin/">Open the twin</a><a class="link" href="#models" data-show="penning">See it in 3D</a></span>
       </div>
     </article>
 
     <div class="cards">
       <article class="card"><div class="shot"><img src="img/oris.webp" alt="Ion source with its multi-aperture metal grid" width="582" height="590" loading="lazy"></div>
-        <p class="where">Institute for Plasma Research, India</p><h3>Ion source for space and fusion research</h3><p>Magnetic, electrical and thermal design of a complete source, then building and testing it.</p><a class="link" href="https://doi.org/10.1109/TPS.2021.3121519">Read the paper</a></article>
+        <p class="where">Institute for Plasma Research, India</p><h3>Ion source for space and fusion research</h3><p>Magnetic, electrical and thermal design of a complete source, then building and testing it.</p><span class="links"><a class="link" href="https://doi.org/10.1109/TPS.2021.3121519">Read the paper</a><a class="link" href="#models" data-show="oris">See it in 3D</a></span></article>
       <article class="card"><div class="shot"><img src="img/fc-array.webp" alt="Row of beam sensors mounted inside a vacuum chamber" width="900" height="415" loading="lazy"></div>
-        <p class="where">Institute for Plasma Research, India</p><h3>Real-time beam monitors</h3><p>Two sensor arrays that show the shape of an ion beam while it runs, inside a vacuum chamber.</p><a class="link" href="https://doi.org/10.1063/5.0117836">Read the paper</a></article>
+        <p class="where">Institute for Plasma Research, India</p><h3>Real-time beam monitors</h3><p>Two sensor arrays that show the shape of an ion beam while it runs, inside a vacuum chamber.</p><span class="links"><a class="link" href="https://doi.org/10.1063/5.0117836">Read the paper</a><a class="link" href="#models" data-show="fc-array">See it in 3D</a></span></article>
       <article class="card"><div class="shot"><img src="img/pybemcs.webp" alt="PY-BEMCS simulation of ions passing through a pair of grids" width="870" height="419" loading="lazy"></div>
         <p class="where">Free for non-commercial use</p><h3>PY-BEMCS simulation software</h3><p>Simulates ion thrusters and ion sources, and predicts when their metal grids will wear out.</p><a class="link" href="https://github.com/Bharat-Singh-Rawat/PY-BEMCS">View on GitHub</a></article>
       <article class="card"><div class="shot"><img src="img/ep-space.webp" alt="Interactive Earth view with spacecraft in orbit" width="510" height="511" loading="lazy"></div>
         <p class="where">Independent R&amp;D, free to explore online</p><h3>EP in Space data explorer</h3><p>An interactive map of electric thrusters flown in space, with the source of each entry.</p><a class="link" href="https://bharat-singh-rawat.github.io/CV/thrusters/">Open the explorer</a></article>
+    </div>
+
+    <div class="models" id="models">
+      <div class="head"><h3>See the instruments in 3D.</h3><p>Take them apart, or drag to turn them.</p></div>
+    <div class="viewer">
+      <div class="m-tabs" id="m-tabs" role="group" aria-label="Choose a 3D model">
+        <button type="button" data-m="oris" aria-pressed="true">Ion source</button>
+        <button type="button" data-m="fc-array" aria-pressed="false">Faraday cups</button>
+        <button type="button" data-m="hp-cup" aria-pressed="false">High-power cup</button>
+        <button type="button" data-m="magnetic-rpa" aria-pressed="false">Energy analyser</button>
+        <button type="button" data-m="penning" aria-pressed="false">Antimatter trap</button>
+      </div>
+      <div class="stage" id="stage">
+        <img id="poster" src="img/oris.webp" alt="Ion source with its multi-aperture metal grid" width="582" height="590" loading="lazy">
+        <canvas id="view" tabindex="0" role="img" aria-label="3D model of the chosen instrument. Drag, or use the arrow keys, to turn it."></canvas>
+      </div>
+      <p class="m-text" id="m-text">Makes a beam of ions for space propulsion and fusion research.</p>
+      <div class="m-act"><button type="button" class="m-apart" id="apart">Take it apart</button><button type="button" class="m-play" id="play" aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/><path class="i-play" d="M4.5 2.2v11.6L13.5 8z"/></svg></button></div>
+    </div>
     </div>
   </div>
 </section>
@@ -145,6 +164,6 @@
 </main>
 
 <footer><div class="wrap"><span>© 2026 BSR Consultants</span><button type="button" id="theme">Switch to dark</button></div></footer>
-<script src="bsr.js"></script>
+<script src="bsr.js?v=20261217e"></script>
 </body>
 </html>
