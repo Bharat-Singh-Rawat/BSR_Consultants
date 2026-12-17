@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f8">
+<title>BSR Consultants: engineering and physics consultancy</title>
+<meta name="description" content="Engineering and physics consultancy: design, simulation, environmental engineering, instruments, software and training.">
+<link rel="canonical" href="https://bsr-consultants.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BSR Consultants">
+<meta property="og:title" content="BSR Consultants: engineering and physics consultancy">
+<meta property="og:description" content="Engineering and physics consultancy: design, simulation, environmental engineering, instruments, software and training.">
+<meta property="og:url" content="https://bsr-consultants.com/">
+<meta property="og:image" content="https://bsr-consultants.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>
+(function () {
+  var p = 'auto'; try { p = localStorage.getItem('cv-theme') || 'auto'; } catch (e) {}
+  document.documentElement.dataset.theme = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="bsr.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="2 7.5 33 25" aria-hidden="true"><path d="M15 9H33V31H15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><circle cx="4" cy="20" r="1.5" fill="currentColor" fill-opacity=".3"/><circle cx="12" cy="20" r="2.1" fill="currentColor" fill-opacity=".6"/><circle class="dot" cx="25" cy="20" r="3.2"/></svg>
+    <span>BSR <span class="brand-2">Consultants</span></span>
+  </a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1.5 7 6.5 13 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <nav id="nav" aria-label="Sections">
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#process">How it works</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="cta-small" href="#contact">Contact</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Engineering and physics, applied to your problem.</h1>
+    <p class="pitch">BSR Consultants helps companies, start-ups and laboratories design, simulate, build and test.</p>
+    <div class="ctas"><a class="btn" href="#contact">Discuss your project</a><a class="link" href="#projects">See completed projects</a></div>
+  </div>
+  <canvas id="beam" role="img" aria-label="Illustration: a smooth flow parts around a solid disc and closes again behind it"></canvas>
+</section>
+
+<section class="section alt" id="services">
+  <div class="wrap">
+    <div class="head"><h2>What we do.</h2><p>Bring one hard question or a whole project.</p></div>
+    <div class="services">
+      <article><h3>Engineering design</h3><p>Mechanical and thermal design, from first sketch and CAD to drawings a workshop can build from.</p></article>
+      <article><h3>Physics and simulation</h3><p>Computer models that show how a design will behave before you pay to build it.</p></article>
+      <article><h3>Environmental engineering</h3><p>The environmental side of your project, handled by an environmental engineer on our team.</p></article>
+      <article><h3>Instruments and testing</h3><p>Sensors, test set-ups and measurements, with results you can act on.</p></article>
+      <article><h3>Software and data</h3><p>Custom tools, data analysis, machine learning and digital twins.</p></article>
+      <article><h3>Training and advice</h3><p>Technical reviews, second opinions, lectures and help finding qualified people.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Completed projects.</h2><p>Hardware and software our team members delivered in research laboratories and independent work.</p></div>
+
+    <article class="feature">
+      <div class="shot"><img src="img/hp-faraday-cup.webp" alt="Machined copper body and flange of the high-power beam sensor" width="1336" height="500"></div>
+      <div class="copy">
+        <p class="where">Pandit Deendayal Petroleum University, India</p>
+        <h3>Water-cooled 10 kW beam sensor</h3>
+        <dl>
+          <dt>The need</dt><dd>Measure a particle beam far more powerful than the existing sensor could survive.</dd>
+          <dt>What was delivered</dt><dd>A copper sensor, known as a Faraday cup, with its cooling, shape and operating voltage worked out by simulation and analysis.</dd>
+        </dl>
+        <a class="link" href="https://doi.org/10.1115/ICONE25-67589">Read the paper</a>
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="shot"><img src="img/digital-twin.webp" alt="Cutaway 3D view of the AEgIS trap with its magnetic field in colour" width="960" height="540" loading="lazy"></div>
+      <div class="copy">
+        <p class="where">AEgIS experiment, CERN</p>
+        <h3>Digital twin of an antimatter trap</h3>
+        <dl>
+          <dt>The need</dt><dd>Predict how a complex machine will behave without using up time on the real one.</dd>
+          <dt>What was delivered</dt><dd>Fast models that combine physics and machine learning, with an interactive 3D view of the machine.</dd>
+        </dl>
+        <a class="link" href="https://bharat-singh-rawat.github.io/AEgIS_Digital_Twin/">Open the twin</a>
+      </div>
+    </article>
+
+    <div class="cards">
+      <article class="card"><div class="shot"><img src="img/oris.webp" alt="Ion source with its multi-aperture metal grid" width="582" height="590" loading="lazy"></div>
+        <p class="where">Institute for Plasma Research, India</p><h3>Ion source for space and fusion research</h3><p>Magnetic, electrical and thermal design of a complete source, then building and testing it.</p><a class="link" href="https://doi.org/10.1109/TPS.2021.3121519">Read the paper</a></article>
+      <article class="card"><div class="shot"><img src="img/fc-array.webp" alt="Row of beam sensors mounted inside a vacuum chamber" width="900" height="415" loading="lazy"></div>
+        <p class="where">Institute for Plasma Research, India</p><h3>Real-time beam monitors</h3><p>Two sensor arrays that show the shape of an ion beam while it runs, inside a vacuum chamber.</p><a class="link" href="https://doi.org/10.1063/5.0117836">Read the paper</a></article>
+      <article class="card"><div class="shot"><img src="img/pybemcs.webp" alt="PY-BEMCS simulation of ions passing through a pair of grids" width="870" height="419" loading="lazy"></div>
+        <p class="where">Independent R&amp;D, free for non-commercial use</p><h3>PY-BEMCS simulation software</h3><p>Simulates ion thrusters and ion sources, and predicts when their metal grids will wear out.</p><a class="link" href="https://github.com/Bharat-Singh-Rawat/PY-BEMCS">View on GitHub</a></article>
+      <article class="card"><div class="shot"><img src="img/ep-space.webp" alt="Interactive Earth view with spacecraft in orbit" width="510" height="511" loading="lazy"></div>
+        <p class="where">Independent R&amp;D, free to explore online</p><h3>EP in Space data explorer</h3><p>An interactive map of electric thrusters flown in space, with the source of each entry.</p><a class="link" href="https://bharat-singh-rawat.github.io/CV/thrusters/">Open the explorer</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="process">
+  <div class="wrap">
+    <div class="head"><h2>How it works.</h2></div>
+    <ol class="steps">
+      <li><h3>Scope</h3><p>We talk through the problem, the constraints and the decision you need to make.</p></li>
+      <li><h3>Analyse</h3><p>We model the options and check the key numbers by a second method.</p></li>
+      <li><h3>Design</h3><p>You receive a worked-out solution, with the reasoning behind it.</p></li>
+      <li><h3>Test and hand over</h3><p>We support testing, then leave you with the models, data and a written report.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <h2>The right expert for your project.</h2>
+    <div>
+      <p>Our team includes experts from different fields, such as nuclear engineering, environmental science, plasma physics and electric propulsion.</p>
+      <p>Tell us what you need, and we will connect you with the person best suited to it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt contact" id="contact">
+  <div class="wrap">
+    <h2>Tell us about your project.</h2>
+    <p>Useful to include: what you are trying to do, what is in the way, and when you need it.</p>
+    <a class="btn" href="mailto:bharat.bharat22@gmail.com?subject=Project%20enquiry%20for%20BSR%20Consultants">Email BSR Consultants</a>
+    <p class="addr">bharat.bharat22@gmail.com</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 BSR Consultants</span><button type="button" id="theme">Switch to dark</button></div></footer>
+<script src="bsr.js"></script>
+</body>
+</html>
