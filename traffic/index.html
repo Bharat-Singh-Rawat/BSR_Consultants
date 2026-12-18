@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f8">
+<title>Side friction on city roads: a traffic study | BSR Consultants</title>
+<meta name="description" content="How roadside stalls, parking, pedestrians and bus stops slow traffic and cut road capacity on six-lane roads in Ahmedabad. Interactive data from a field study.">
+<link rel="canonical" href="https://bsr-consultants.com/traffic/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BSR Consultants">
+<meta property="og:title" content="Side friction on city roads: a traffic study">
+<meta property="og:description" content="How roadside stalls, parking, pedestrians and bus stops slow traffic and cut road capacity. Interactive data from a field study in Ahmedabad.">
+<meta property="og:url" content="https://bsr-consultants.com/traffic/">
+<meta property="og:image" content="https://bsr-consultants.com/traffic/img/site-1.webp">
+<link rel="icon" type="image/png" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<script>
+(function () {
+  var p = 'auto'; try { p = localStorage.getItem('cv-theme') || 'auto'; } catch (e) {}
+  document.documentElement.dataset.theme = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="../bsr.css?v=20261218j">
+<link rel="stylesheet" href="traffic.css?v=20261218j">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../">
+    <svg class="mark" viewBox="2 7.5 33 25" aria-hidden="true"><path d="M15 9H33V31H15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><circle cx="4" cy="20" r="1.5" fill="currentColor" fill-opacity=".3"/><circle cx="12" cy="20" r="2.1" fill="currentColor" fill-opacity=".6"/><circle class="dot" cx="25" cy="20" r="3.2"/></svg>
+    <span>BSR <span class="brand-2">Consultants</span></span>
+  </a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1.5 7 6.5 13 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <nav id="nav" aria-label="Sections">
+    <a href="#roads">The roads</a>
+    <a href="#drive">Watch</a>
+    <a href="#speeds">Speeds</a>
+    <a href="#models">Models</a>
+    <a href="#capacity">Capacity</a>
+  </nav>
+  <a class="cta-small" href="../#contact">Contact</a>
+</header>
+
+<main id="main">
+<section class="t-hero" id="intro">
+  <div class="wrap">
+    <a class="back" href="../#projects">All projects</a>
+    <p class="eyebrow">Transport engineering · Ahmedabad, India</p>
+    <h1>What roadside stalls do to a city road.</h1>
+    <p class="lead">Shops spill onto the kerb, vehicles park beside them and people walk in the road. A field study on three six-lane roads measured what that costs in speed and in the traffic a road can carry.</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="credit">Study by B. S. Rawat, R. Gujar and J. Shah, Pandit Deendayal Energy University and IITRAM, 2021.</p>
+  </div>
+</section>
+
+<section class="section alt" id="roads">
+  <div class="wrap">
+    <div class="head"><h2>Three roads, one difference.</h2><p>Same width, same city. Two have stalls, parking and people at the kerb. The third is clear.</p></div>
+    <div class="seg-row"><div class="m-tabs" id="road-tabs" role="group" aria-label="Choose a road"></div></div>
+    <div class="road">
+      <div class="road-photo"><img id="road-img" src="img/site-1.webp" alt="" width="672" height="451"></div>
+      <div class="road-copy">
+        <p class="where" id="road-sec"></p>
+        <h3 id="road-name"></h3>
+        <dl class="facts" id="road-facts"></dl>
+        <div class="chips" id="road-chips"></div>
+        <div class="mix-head"><h4>Traffic mix</h4><div class="m-tabs small" id="mix-tabs" role="group" aria-label="Time of day"></div></div>
+        <div class="mix" id="mix"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="drive">
+  <div class="wrap">
+    <div class="head"><h2>Watch the traffic.</h2><p>Pick a road, set how busy it is, and add stalls, parked vehicles or people at the kerb. The chart below measures the traffic as it moves.</p></div>
+    <div class="sim">
+      <div class="seg-row"><div class="m-tabs" id="sim-tabs" role="group" aria-label="Choose a road"></div></div>
+      <div class="sim-stage"><canvas id="sim" role="img" aria-label="Top view of one direction of the road, with traffic moving left to right. Tap the kerb to add or remove stalls, parked vehicles and people."></canvas></div>
+      <div class="kerb">
+        <div class="kerb-head"><span class="ctl-label">Add to the kerb</span><span class="kerb-act"><button type="button" class="m-apart" id="kerb-clear">Clear kerb</button><button type="button" class="m-apart" id="kerb-reset">As surveyed</button></span></div>
+        <div class="kerb-tools" id="kerb-tools" role="group" aria-label="Add to the kerb"></div>
+        <p class="kerb-hint" id="kerb-hint" aria-live="polite"></p>
+        <p class="kerb-f" id="kerb-f"></p>
+      </div>
+      <div class="sim-ctl">
+        <label class="slider"><span>Traffic density <b id="k-val"></b></span><input type="range" id="k" min="10" max="150" step="1" value="90"></label>
+        <button type="button" class="m-play" id="sim-play" aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/><path class="i-play" d="M4.5 2.2v11.6L13.5 8z"/></svg></button>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+      <div class="chart-card live">
+        <div class="chart-top"><h4>Live from the road above</h4><div class="m-tabs small" id="live-view" role="group" aria-label="Choose the chart"></div></div>
+        <div class="legend live-legend" id="live-legend"></div>
+        <div class="chart" id="live"></div>
+        <div class="live-act"><button type="button" class="btn small-btn" id="sweep">Sweep the densities</button><button type="button" class="m-apart" id="live-clear">Clear points</button></div>
+        <p class="fit" id="live-fit" aria-live="polite"></p>
+      </div>
+      <p class="note" id="sim-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="speeds">
+  <div class="wrap">
+    <div class="head"><h2>Slower by almost half.</h2><p>3,736 vehicles were timed over a 50&nbsp;m stretch. Move along the chart to compare the three roads.</p></div>
+    <div class="chart-card">
+      <div class="chart-top"><div class="legend" id="cdf-legend"></div><div class="m-tabs small" id="pct-tabs" role="group" aria-label="Mark a percentile"></div></div>
+      <div class="chart" id="cdf"></div>
+      <details class="numbers"><summary>Show the numbers</summary><div id="cdf-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="models">
+  <div class="wrap">
+    <div class="head"><h2>Speed, flow and density.</h2><p>Each point is one 15-minute count. The lines are the paper's fitted traffic-flow models.</p></div>
+    <div class="chart-card">
+      <div class="chart-top">
+        <div class="m-tabs small" id="view-tabs" role="group" aria-label="Choose the chart"></div>
+        <div class="m-tabs small" id="model-tabs" role="group" aria-label="Choose the model"></div>
+      </div>
+      <div class="legend" id="fd-legend"></div>
+      <div class="chart" id="fd"></div>
+      <p class="note" id="fd-note"></p>
+      <details class="numbers"><summary>Show the numbers</summary><div id="fd-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="capacity">
+  <div class="wrap">
+    <div class="head"><h2>Less than half the capacity.</h2><p>The most traffic each road can carry in one direction, next to six-lane roads in three other Indian cities.</p></div>
+    <div class="chart-card">
+      <div class="chart-top"><span class="ctl-label">Compare with</span><div class="m-tabs small" id="base-tabs" role="group" aria-label="Compare with"></div></div>
+      <div class="chart" id="cap"></div>
+      <details class="numbers"><summary>Show the numbers</summary><div id="cap-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="findings">
+  <div class="wrap">
+    <div class="head"><h2>What it means.</h2></div>
+    <ol class="steps findings">
+      <li><h3>Friction, not traffic</h3><p>All three roads carried similar traffic. Speeds on the two busy-kerb roads were far lower, and the difference is statistically clear.</p></li>
+      <li><h3>The bus stop mattered little</h3><p>The two friction roads behaved alike. The bus stop on one of them made little difference to capacity, as buses were infrequent.</p></li>
+      <li><h3>Give people a footpath</h3><p>The study recommends proper pedestrian facilities, so people walk beside the road instead of in it.</p></li>
+      <li><h3>Set a kerb limit</h3><p>Allow only a fixed share of road for vendors, and treat on-street parking in market areas as illegal.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section alt" id="data">
+  <div class="wrap narrow">
+    <h2 class="small-h">About the data.</h2>
+    <p>Video cameras on elevated points filmed each road during peak and off-peak hours on working days. Speeds were timed over a 50&nbsp;m trap, and traffic was counted every 15 minutes and converted to passenger car units (PCU) with the IRC:106-1990 guideline.</p>
+    <p>The points and speed curves on this page were read directly from the vector graphics of the paper's Figures 3 and 4, so they are the plotted survey values, not traced by eye. Refitting a straight line to the Section I points gives the paper's own Greenshields model (slope −0.149, intercept 41.94, R² 0.839), and the same holds for Sections II and III.</p>
+    <p>Notes on the paper: the Figure 4 legend swaps Sections 1 and 2 (Figure 5 and the fitted models show the right order). Table 4's 15th-percentile speeds for Sections I and II (3.92 and 6.08 km/h) are the share of vehicles at or below 15 km/h; read from Figure 3, the 15th-percentile speeds are about 21 and 20 km/h. This page uses Figure 3.</p>
+    <p>The animation is an illustration, calibrated on the paper. Drivers aim for a Greenshields speed set by the measured density and a kerb friction index: a weighted count of stalls, parked vehicles and people per 100&nbsp;m, plus a fixed amount for a bus stop. The three surveyed kerbs are the calibration points. Nothing at the kerb gives the clear road's fitted model (Section III), and the kerbs as surveyed give Section I's and Section II's models. Kerbs in between are interpolated in a straight line. Busier kerbs are extrapolated, and the rule stops changing at twice the busiest surveyed kerb. The weight of each item is our assumption, so a kerb you build is a what-if, not a prediction. Drivers also follow the one ahead, steer round the kerb and never go slower than 3&nbsp;km/h. Every 3 seconds the live chart measures density and space-mean speed from the traffic on the road, counting each vehicle by the share of it that is on the road. A bus at the stop is left out, as in the survey's spot speeds of passing traffic; its effect is in the kerb friction. The vehicle mix comes from the paper's traffic counts, converted to PCU with IRC:106-1990 factors that we assumed, as the paper does not list them.</p>
+    <p>Capacity of the other cities: A. Dhamaniya and S. Chandra, <a href="https://doi.org/10.1007/s40999-017-0206-7">Int. J. Civ. Eng. 15 (2017) 1053</a>.</p>
+    <p class="cta-line"><a class="btn" href="../#contact">Discuss a traffic study</a><a class="link" href="../#projects">More projects</a></p>
+  </div>
+</section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<footer><div class="wrap"><span>© 2026 BSR Consultants</span><button type="button" id="theme">Switch to dark</button></div></footer>
+<script src="traffic.js?v=20261218j"></script>
+</body>
+</html>
