@@ -327,46 +327,92 @@ const hero=view('field',v=>{const x=v.ctx,s=Math.max(v.W*.3,Math.min(v.W*.62,v.H
   for(const r of rad){const u=(r.p+t*r.s)%2-1,o=r.ax?P(u,r.k):P(r.k,u);x.globalAlpha=clamp(Math.hypot((o[0]-v.W/2)/Math.min(v.W*.5,420),(o[1]-v.H/2)/(v.H*.46))*1.5-.95,.06,1);for(let j=0;j<14;j++){const a=u-j*.016,b=a-.016;if(b<-1)break;const p=r.ax?P(a,r.k):P(r.k,a),q=r.ax?P(b,r.k):P(r.k,b);x.strokeStyle=rgb(C.rust,.6*(1-j/14));x.lineWidth=1.6;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}const p=r.ax?P(u,r.k):P(r.k,u);x.fillStyle=rgb(C.rust,.85);x.beginPath();x.arc(p[0],p[1],2.3,0,7);x.fill()}x.globalAlpha=1;
 },true);
 
-/* ---- beaker ---- */
+/* ---- beaker: a 1 L jar test drawn from the lab photos. Liquid colours are sampled from the photos of the raw sample,
+   the treated bottles and the settled sludge. pH, COD and colour readouts start and end at the measured values;
+   the curve between them during the 45 minutes is illustrative. ---- */
 const ST=[['Raw sample','Dark, coloured wastewater. COD is about 860 mg/L and the pH is near 8.'],['Acidify','70% sulfuric acid brings the pH down to 3, where hydroxyl radicals form best.'],['Add iron','Ferrous sulfate, 1340 mg/L, is stirred until every granule dissolves.'],['Add peroxide','Hydrogen peroxide, 1085 mg/L, meets the iron and the radicals start forming.'],['Stir for 45 minutes','At 250 rpm, radicals break the dye molecules into smaller fragments and the colour fades.'],['Neutralise with lime','Lime ends the reaction. Iron drops out of solution as rust-coloured flocs.'],['Let it settle','Sludge collects at the bottom, about 310 ml for each litre. The clear water above is drawn off and tested.']];
-let step=0,timer=0,since=0;
+const DUR=[3.2,3.4,3.8,3.8,9,4.5,8];   /* seconds of animation per step */
+let step=0,timer=0,clock=0;
 $('steps').innerHTML=ST.map((s,i)=>`<button data-i="${i}"><strong>${s[0]}</strong><span>${s[1]}</span></button>`).join('');
-const R=Math.random,dye=Array.from({length:25},(_,i)=>({x:R(),y:.08+R()*.86,a:R()*6,vx:R()-.5,vy:R()-.5,dead:0,i})),dots=Array.from({length:46},()=>({x:R(),y:R(),p:R()*6,s:.5+R()})),flash=[];
-let liq=[104,48,18],sl=0;
-const LC=[[104,48,18],[122,60,24],[136,78,30],[164,92,36],[222,178,96],[206,150,80],[238,218,158]];
-const bk=view('beaker',v=>{const x=v.ctx,W=v.W,H=v.H,dt=still?1:(v.dt||.016),w=Math.min(W*.66,330),h=Math.min(H*.66,390),L=(W-w)/2,T=(H-h)/2+30,F=T+h*.14,fh=h*.86,e=still?1:1-Math.exp(-dt*1.6);since+=dt;
-  liq=mix(liq,LC[step],e);sl+=((step==6?.31:step==5?.05:0)-sl)*e;
-  x.save();x.beginPath();x.roundRect(L,T-20,w,h+20,[0,0,26,26]);x.clip();
-  const g=x.createLinearGradient(L,0,L+w,0);g.addColorStop(0,rgb(mix(liq,[0,0,0],.14)));g.addColorStop(.22,rgb(mix(liq,[255,255,255],.12)));g.addColorStop(1,rgb(mix(liq,[0,0,0],.1)));x.fillStyle=g;x.fillRect(L,F,w,fh);
-  if(sl>.004){x.fillStyle='rgb(140,66,22)';x.beginPath();const y=F+fh*(1-sl);x.moveTo(L,y);for(let i=0;i<=20;i++)x.lineTo(L+w*i/20,y+Math.sin(i*1.7)*4);x.lineTo(L+w,T+h);x.lineTo(L,T+h);x.fill()}
-  const stir=step>0&&step<5,ang=v.t*(stir?7:0);
-  const goal=step<3?0:step==3?6:17;                       // 8 of 25 left = the 32% of COD that remains
-  let gone=dye.filter(d=>d.dead).length;if(goal<gone){dye.forEach(d=>{if(d.i>=goal)d.dead=0})}
-  else if(gone<goal&&(still||since>.22)){do{const d=dye.find(d=>!d.dead);d.dead=.001;flash.push({x:d.x,y:d.y,t:0});gone++}while(still&&gone<goal);since=0}
-  const mv=stir?1:.25,top=1-sl;
-  for(const d of dye){if(!still){d.x+=(d.vx*.06+Math.sin(v.t*1.4+d.y*7)*.1*(stir?1:.1))*dt*mv;d.y+=d.vy*.05*dt*mv;if(d.x<.06||d.x>.94){d.vx*=-1;d.x=clamp(d.x,.06,.94)}if(d.y<.06||d.y>.94){d.vy*=-1;d.y=clamp(d.y,.06,.94)}d.a+=dt*.5*mv}
-    if(d.dead)d.dead=still?1:Math.min(1,d.dead+dt);const X=L+d.x*w,Y=F+Math.min(d.y,top-.06)*fh,r=12;
-    x.lineWidth=2.4;x.strokeStyle=step>3?'rgba(90,44,14,.85)':'rgba(255,222,180,.85)';
-    if(!d.dead){x.beginPath();for(let i=0;i<=6;i++){const a=d.a+i*Math.PI/3;x[i?'lineTo':'moveTo'](X+Math.cos(a)*r,Y+Math.sin(a)*r)}x.stroke();x.beginPath();x.moveTo(X+Math.cos(d.a)*r,Y+Math.sin(d.a)*r);x.lineTo(X+Math.cos(d.a)*r*1.9,Y+Math.sin(d.a)*r*1.9);x.stroke()}
-    else{x.globalAlpha=.55-.3*d.dead;for(let i=0;i<3;i++){const a=d.a+i*2.1,q=r*(1+d.dead*1.2);x.beginPath();x.moveTo(X+Math.cos(a)*q,Y+Math.sin(a)*q);x.lineTo(X+Math.cos(a+.5)*q,Y+Math.sin(a+.5)*q);x.stroke()}x.globalAlpha=1}}
-  if(step>0)dots.forEach((d,i)=>{const floc=step>4,X=L+(.05+.9*((d.x+(stir?v.t*.05*d.s:0))%1))*w;let Y=F+(.05+.9*d.y)*fh+Math.sin(v.t*2+d.p)*5;
-    if(floc){if(step==6){return}x.fillStyle='rgba(150,66,18,.8)';x.beginPath();x.arc(X,Y,4+d.s*4,0,7);x.fill()}
-    else if(step==1){if(i<18){x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(X,Y,2.2,0,7);x.fill()}}
-    else{const per=step>2&&i%2;x.fillStyle=per?'rgba(255,255,255,.95)':'rgba(120,214,160,.95)';x.beginPath();x.arc(X,Y,per?2.4:3.6,0,7);x.fill()}});
-  for(let i=flash.length-1;i>=0;i--){const f=flash[i];f.t+=dt*1.6;if(f.t>=1){flash.splice(i,1);continue}x.strokeStyle=`rgba(255,255,255,${1-f.t})`;x.lineWidth=3;x.beginPath();x.arc(L+f.x*w,F+f.y*fh,8+f.t*30,0,7);x.stroke()}
-  if(stir){const X=L+w/2,pw=w*.2*Math.cos(ang);x.fillStyle='rgba(225,228,232,.95)';x.fillRect(X-3,T-20,6,h*.72+20);x.beginPath();x.roundRect(X-Math.abs(pw),T+h*.7,Math.abs(pw)*2+2,22,4);x.fill()}
+const LQ={raw:[40,27,19],ferric:[78,40,14],amber:[150,84,22],floc:[146,108,50],clear:[214,188,127],sludge:[70,46,14]};
+const sm=p=>p<=0?0:p>=1?1:p*p*(3-2*p),fall=(m,tau)=>(1-Math.exp(-m/tau))/(1-Math.exp(-45/tau));
+function lab(p){   /* the state of the jar at progress p (0 to 1) through the current step */
+  const s={ph:7.9,min:null,cod:860,col:2850,liq:LQ.raw,turb:0,top:1,stir:step>=1&&step<=4?1:step==5?.45:0,approx:false};
+  if(step>=1)s.ph=step==1?7.9-4.9*sm(p):3;
+  if(step>=3)s.liq=step==3?mix(LQ.raw,LQ.ferric,sm(p)):LQ.ferric;
+  if(step>=4){const m=step==4?45*p:45,d=fall(m,10),c=fall(m,7);s.min=m;s.cod=860-583*d;s.col=2850-2732*c;s.liq=mix(LQ.ferric,LQ.amber,c)}
+  if(step>=5){s.approx=true;s.ph=step==5?3+4*sm(p):7;s.turb=step==5?sm(p):1;s.liq=step==5?mix(LQ.amber,LQ.floc,sm(p)):LQ.floc}
+  if(step==6)s.top=.31+.69*Math.exp(-4.5*p)*(1-p*.02);   /* the sludge blanket's top sinks to the 310 ml mark */
+  return s}
+const R=Math.random,
+  flocs=Array.from({length:150},()=>({u:R(),y:R(),r:1+R()*2.6,a:R()*6,k:3+Math.floor(R()*3),v:.5+R(),born:R()*.8})),
+  bubbles=Array.from({length:40},()=>({u:.08+R()*.84,y:R(),r:.7+R()*1.6,v:.25+R()*.4,ph:R()*6})),
+  grains=Array.from({length:26},(_,i)=>({u:.3+R()*.4,t0:i*.06+R()*.3,r:1.4+R()*1.6,v:.7+R()*.5,dx:(R()-.5)*.2})),
+  drops=Array.from({length:7},(_,i)=>({t0:.1+i*.11}));
+const bk=view('beaker',v=>{const x=v.ctx,W=v.W,H=v.H,dt=still?0:(v.dt||.016);clock+=dt;
+  const p=still?1:clamp(clock/DUR[step]),s=lab(p),dark=C.bg[0]<100;
+  /* geometry: a 1 L glass beaker; graduations every 100 ml */
+  const readH=Math.max(70,H*.15),bw=Math.min(W*.5,260),bh=Math.min((H-readH)*.66,330),cx=W/2,T=Math.max(78,(H-readH-bh)*.62),B=T+bh,L=cx-bw/2,Rr=cx+bw/2,
+    gl=5,inL=L+gl,inR=Rr-gl,inB=B-gl*1.6,ml=q=>inB-(bh*.84)*q/1000,surf=ml(1000),depth=inB-surf,uX=u=>inL+u*(inR-inL);
+  /* shadow on the bench */
+  const sh=x.createRadialGradient(cx,B+6,4,cx,B+6,bw*.62);sh.addColorStop(0,`rgba(0,0,0,${dark?.45:.16})`);sh.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sh;x.beginPath();x.ellipse(cx,B+6,bw*.62,12,0,0,7);x.fill();
+  /* liquid surface: meniscus at the walls and a vortex while the paddle turns */
+  const dip=14*s.stir,sy=u=>surf+dip*Math.exp(-Math.pow((u-.5)/.13,2))-3*(Math.exp(-u*40)+Math.exp(-(1-u)*40));
+  x.save();x.beginPath();x.moveTo(inL,inB-8);for(let i=0;i<=40;i++){const u=i/40;x.lineTo(uX(u),sy(u))}x.lineTo(inR,inB-8);x.quadraticCurveTo(inR,inB,inR-8,inB);x.lineTo(inL+8,inB);x.quadraticCurveTo(inL,inB,inL,inB-8);x.closePath();x.clip();
+  const body=(c,y0,y1)=>{const g=x.createLinearGradient(inL,0,inR,0);g.addColorStop(0,rgb(mix(c,[0,0,0],.3)));g.addColorStop(.28,rgb(mix(c,[255,255,255],.08)));g.addColorStop(.62,rgb(c));g.addColorStop(1,rgb(mix(c,[0,0,0],.34)));x.fillStyle=g;x.fillRect(inL,y0,inR-inL,y1-y0)};
+  if(step<6)body(s.liq,surf-20,inB);
+  else{   /* clear water above the blanket, sludge below; a few flocs still falling */
+    const yI=inB-(inB-surf)*s.top,clr=mix(LQ.clear,LQ.floc,clamp((s.top-.31)*1.4));
+    body(clr,surf-20,yI);body(mix(LQ.floc,LQ.sludge,.35+.65*p),yI,inB);
+    const fz=x.createLinearGradient(0,yI-10,0,yI+6);fz.addColorStop(0,rgb(LQ.floc,0));fz.addColorStop(1,rgb(LQ.floc,.8));x.fillStyle=fz;x.fillRect(inL,yI-10,inR-inL,16)}
+  /* light coming through from behind: brighter centre, depth gets darker */
+  const dg=x.createLinearGradient(0,surf,0,inB);dg.addColorStop(0,'rgba(255,255,255,.07)');dg.addColorStop(1,'rgba(0,0,0,.22)');x.fillStyle=dg;x.fillRect(inL,surf-20,inR-inL,inB-surf+20);
+  /* flow streaks while stirring */
+  if(s.stir&&!still){x.strokeStyle=`rgba(255,255,255,${.05+.04*s.stir})`;x.lineWidth=1.2;for(let i=0;i<6;i++){const yy=surf+depth*(.18+i*.13),ph=v.t*3*s.stir+i*1.3;x.beginPath();x.ellipse(cx,yy,(inR-inL)*.38,5,0,ph%(Math.PI*2),ph%(Math.PI*2)+1.4);x.stroke()}}
+  /* acid and peroxide drops, iron granules, lime powder */
+  if((step==1||step==3)&&!still)drops.forEach(d=>{const q=(p-d.t0)*3.2;if(q>0&&q<1){const yy=T-14+(surf-T+14)*q*q;x.fillStyle=step==1?'rgba(240,244,248,.9)':'rgba(236,246,255,.9)';x.beginPath();x.ellipse(cx-bw*.18,yy,2.4,3.4,0,0,7);x.fill()}});
+  if(step==2)grains.forEach(g=>{const q=still?1:(p-g.t0)/.55;if(q<=0||q>=1)return;const yy=surf+depth*q*g.v*.9,r=g.r*(1-q);x.fillStyle='rgba(170,206,190,.9)';x.fillRect(uX(g.u+g.dx*q)-r,yy-r,r*2,r*2)});
+  if(step==5&&p<.5&&!still)for(let i=0;i<40;i++){const q=p*2,u=.42+((i*.377)%1)*.16,yy=surf-30+60*q*((i*.61)%1+.4);x.fillStyle=`rgba(250,250,246,${.8*(1-q)})`;x.beginPath();x.arc(uX(u),yy,1.4,0,7);x.fill()}
+  /* oxygen bubbles from the peroxide: many at first, fewer as it is used up */
+  const bub=step==3?sm(p):step==4?1-.8*p:0;
+  if(bub>0)bubbles.forEach((b,i)=>{if(i/bubbles.length>bub)return;if(!still){b.y-=b.v*dt*.35;if(b.y<0){b.y=1;b.u=.08+R()*.84}}const yy=surf+depth*b.y,xx=uX(b.u)+Math.sin(v.t*2+b.ph)*2;x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.8;x.beginPath();x.arc(xx,yy,b.r,0,7);x.stroke()});
+  /* iron hydroxide flocs: they form after the lime and settle */
+  if(step>=5){const yI=step==6?1-s.top:1;
+    flocs.forEach(f=>{if(step==5&&p<f.born)return;let y=f.y;
+      if(!still&&step==5){f.u=(f.u+dt*.02*s.stir*f.v)%1;f.a+=dt}
+      if(step==6){y=Math.min(f.y+p*(.6+f.v*.7),1.02);if(y>yI)return}
+      const g=step==5?clamp((p-f.born)*4):1,r=f.r*(.5+.5*g)*(step==6?1.15:1),X=uX(f.u),Y=surf+depth*Math.min(y,.98);
+      x.fillStyle=rgb(mix(LQ.sludge,LQ.floc,.3),.75);x.beginPath();for(let k=0;k<f.k*2;k++){const a=f.a+k*Math.PI/f.k,rr=r*(k%2?.6:1);x[k?'lineTo':'moveTo'](X+Math.cos(a)*rr,Y+Math.sin(a)*rr)}x.closePath();x.fill()})}
   x.restore();
-  x.strokeStyle=rgb(C.ink,.55);x.lineWidth=3;x.beginPath();x.moveTo(L-10,T-20);x.quadraticCurveTo(L,T-18,L,T-6);x.lineTo(L,T+h-26);x.quadraticCurveTo(L,T+h,L+26,T+h);x.lineTo(L+w-26,T+h);x.quadraticCurveTo(L+w,T+h,L+w,T+h-26);x.lineTo(L+w,T-20);x.stroke();
-  x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.5)';for(let i=1;i<5;i++){x.beginPath();x.moveTo(L+w-30,F+fh*i/5);x.lineTo(L+w-8,F+fh*i/5);x.stroke()}
-  if(step==6&&sl>.2){text(x,'Iron sludge, 31% of the volume',W/2,F+fh*.85,'#fff','center',650,14)}
-  const lab=['Dye and organic molecules','Acid lowers the pH','Green: ferrous iron','Green: iron. White: peroxide','Rings left: the COD that remains','Iron flocs forming','Treated water above the sludge'][step];text(x,lab,W/2,T+h+28,rgb(C.muted),'center',500,14);
+  /* the jar-test paddle (stainless steel), always in the beaker */
+  const ang=v.t*7.5*s.stir,pw=bw*.17*Math.cos(ang),pX=cx,shaftB=inB-depth*.2,st=x.createLinearGradient(pX-3,0,pX+3,0);st.addColorStop(0,'#8e9196');st.addColorStop(.45,'#eef0f2');st.addColorStop(1,'#7d8086');
+  x.fillStyle=st;x.fillRect(pX-2.5,T-60,5,shaftB-T+60);
+  const bl=x.createLinearGradient(pX-Math.abs(pw),0,pX+Math.abs(pw),0),lt=pw>0?.8:.55;bl.addColorStop(0,`rgba(150,154,160,${lt})`);bl.addColorStop(.5,`rgba(235,238,241,${lt})`);bl.addColorStop(1,`rgba(140,144,150,${lt})`);
+  x.fillStyle=bl;x.beginPath();x.roundRect(pX-Math.abs(pw)-1,shaftB-24,Math.abs(pw)*2+2,24,2);x.fill();
+  /* pipette or spatula above the beaker while dosing */
+  if((step==1||step==3)&&p<.95){x.fillStyle=rgb(C.ink,.16);x.beginPath();x.roundRect(cx-bw*.18-3,T-66,6,50,3);x.fill();x.fillStyle=rgb(C.ink,.22);x.beginPath();x.roundRect(cx-bw*.18-7,T-86,14,24,7);x.fill()}
+  /* glass: thin walls, a lip and spout, highlights, white printed graduations */
+  x.strokeStyle=rgb(C.ink,dark?.45:.35);x.lineWidth=1.6;x.beginPath();x.moveTo(L-8,T-6);x.quadraticCurveTo(L-2,T-4,L,T+6);x.lineTo(L,B-12);x.quadraticCurveTo(L,B,L+12,B);x.lineTo(Rr-12,B);x.quadraticCurveTo(Rr,B,Rr,B-12);x.lineTo(Rr,T);x.lineTo(Rr+3,T-3);x.stroke();
+  x.strokeStyle=rgb(C.ink,dark?.25:.18);x.beginPath();x.moveTo(inL,T+8);x.lineTo(inL,inB-6);x.moveTo(inR,T+4);x.lineTo(inR,inB-6);x.moveTo(inL+8,inB);x.lineTo(inR-8,inB);x.stroke();
+  const hl=x.createLinearGradient(L+8,0,L+20,0);hl.addColorStop(0,'rgba(255,255,255,0)');hl.addColorStop(.5,'rgba(255,255,255,.4)');hl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=hl;x.fillRect(L+8,T+16,12,bh-40);
+  x.fillStyle='rgba(255,255,255,.18)';x.fillRect(Rr-14,T+24,4,bh-60);
+  x.strokeStyle='rgba(255,255,255,.75)';x.fillStyle='rgba(255,255,255,.8)';x.lineWidth=1.2;
+  for(let q=100;q<=1000;q+=100){const yy=ml(q),big=q%200==0;x.beginPath();x.moveTo(Rr-gl-(big?26:16),yy);x.lineTo(Rr-gl-4,yy);x.stroke();if(big&&q<1000)text(x,q==800?'800 ml':String(q),Rr-gl-30,yy,'rgba(255,255,255,.8)','right',600,10)}
+  /* measured sludge volume, once it has settled */
+  if(step==6&&p>.6){const yy=ml(310),a=clamp((p-.6)*4);x.strokeStyle=rgb(C.ink,.5*a);x.lineWidth=1;x.beginPath();x.moveTo(Rr+8,yy);x.lineTo(Rr+18,yy);x.lineTo(Rr+18,inB);x.lineTo(Rr+8,inB);x.stroke();if(W-Rr>100)text(x,'310 ml sludge',Rr+24,(yy+inB)/2,rgb(C.ink,.8*a),'left',600,12);else text(x,'310 ml sludge',inL+10,(yy+inB)/2,`rgba(255,255,255,${.85*a})`,'left',600,11)}
+  /* readouts: measured start and end values */
+  const cells=[['pH',(s.approx?'≈':'')+s.ph.toFixed(1)],['Stirred, min',s.min==null?'–':String(Math.round(s.min))],['COD, mg/L',String(Math.round(s.cod))],['Colour, Pt-Co',Math.round(s.col).toLocaleString('en')]],cw=Math.min(W-16,480)/4,y0=H-readH+8;
+  cells.forEach((c,i)=>{const X=W/2-cw*2+cw*(i+.5);text(x,c[1],X,y0+12,rgb(C.ink),'center',650,W<420?16:19);text(x,c[0],X,y0+34,rgb(C.muted),'center',500,W<420?11:12)});
+  text(x,step==4?'Start and end measured; the curve is illustrative.':step>=5?'Final COD and colour measured; pH after lime assumed.':'Measured on the raw sample.',W/2,y0+56,rgb(C.muted,.85),'center',400,W<420?10.5:11.5);
 },true);
-const go=i=>{step=i;since=0;[...$('steps').children].forEach((b,j)=>j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(still)bk.draw()};
-const stop=()=>{clearInterval(timer);timer=0;$('play').textContent=step==6?'Replay':'Play'};
-const play=()=>{if(step==6)go(0);clearInterval(timer);timer=setInterval(()=>{if(step<6)go(step+1);if(step==6)stop()},3600);$('play').textContent='Pause'};
+const go=i=>{step=i;clock=0;[...$('steps').children].forEach((b,j)=>j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(still||!bk.on)bk.draw()};
+const stop=()=>{clearTimeout(timer);timer=0;$('play').textContent=step==6?'Replay':'Play'};
+const next=()=>{timer=setTimeout(()=>{if(step<6){go(step+1);next()}else stop()},DUR[step]*1000)};
+const play=()=>{if(step==6)go(0);clearTimeout(timer);next();$('play').textContent='Pause'};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);stop()}};
 $('play').onclick=()=>timer?stop():play();go(0);
 if(!still){const startObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){startObs.disconnect();if(step==0)play()}},{threshold:.5});startObs.observe($('beaker'))}
+
 
 /* ---- Box-Behnken cube ---- */
 let sel=3,met='cod';
