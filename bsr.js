@@ -23,6 +23,20 @@
   });
   label();
 
+  /* project filter: hides projects outside the chosen field */
+  var filter = document.getElementById('filter'), filterSay = document.getElementById('filter-say');
+  if (filter) {
+    var items = document.querySelectorAll('#projects [data-tags]');
+    filter.hidden = false;
+    filter.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var f = b.dataset.f, n = 0;
+      filter.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      items.forEach(function (a) { var on = f === 'all' || a.dataset.tags.split(' ').indexOf(f) > -1; a.hidden = !on; if (on) n++; });
+      filterSay.textContent = n + (n === 1 ? ' project shown' : ' projects shown');
+    });
+  }
+
   /* enquiry form: sent through FormSubmit without leaving the page (without JavaScript it posts normally) */
   var form = document.getElementById('form'), say = document.getElementById('status');
   form.addEventListener('submit', function (e) {

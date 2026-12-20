@@ -17,6 +17,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BSR Consultants", "url": "https://bsr-consultants.com/", "logo": "https://bsr-consultants.com/img/apple-touch-icon.png", "image": "https://bsr-consultants.com/img/og.jpg", "email": "info@bsr-consultants.com", "description": "Engineering and physics consultancy: design, simulation, environmental engineering, instruments, software and training.", "knowsAbout": ["Engineering design", "Physics simulation", "Environmental engineering", "Wastewater treatment", "Traffic engineering", "Ion sources", "Beam diagnostics", "Electric propulsion", "Scientific software"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Engineering design"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Physics and simulation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Environmental engineering"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Instruments and testing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Software and data"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Training and advice"}}]}}
+</script>
 <link rel="icon" type="image/png" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>
@@ -25,7 +28,7 @@
   document.documentElement.dataset.theme = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 })();
 </script>
-<link rel="stylesheet" href="bsr.css?v=20261218c">
+<link rel="stylesheet" href="bsr.css?v=20261220a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,8 +76,10 @@
 <section class="section" id="projects">
   <div class="wrap">
     <div class="head"><h2>Completed projects.</h2><p>Hardware and software delivered in research laboratories and independent work.</p></div>
+    <div class="filter-row"><div class="m-tabs filter" id="filter" role="group" aria-label="Show projects by field" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="physics" aria-pressed="false">Physics</button><button type="button" data-f="space" aria-pressed="false">Space</button><button type="button" data-f="software" aria-pressed="false">Software</button><button type="button" data-f="environment" aria-pressed="false">Environment</button><button type="button" data-f="transport" aria-pressed="false">Transport</button></div></div>
+    <p class="sr" id="filter-say" aria-live="polite"></p>
 
-    <article class="feature">
+    <article class="feature" data-tags="physics">
       <div class="shot"><img src="img/hp-faraday-cup.webp" alt="Machined copper body and flange of the high-power beam sensor" width="1336" height="500"></div>
       <div class="copy">
         <p class="where">Pandit Deendayal Petroleum University, India</p>
@@ -82,12 +87,13 @@
         <dl>
           <dt>The need</dt><dd>Measure a particle beam far more powerful than the existing sensor could survive.</dd>
           <dt>What was delivered</dt><dd>A copper sensor, known as a Faraday cup, with its cooling, shape and operating voltage worked out by simulation and analysis.</dd>
+          <dt>Result</dt><dd>Design presented and published at the 25th International Conference on Nuclear Engineering (ICONE25).</dd>
         </dl>
         <span class="links"><a class="link" href="https://doi.org/10.1115/ICONE25-67589">Read the paper</a><a class="link" href="#models" data-show="hp-cup">See it in 3D</a></span>
       </div>
     </article>
 
-    <article class="feature flip">
+    <article class="feature flip" data-tags="physics software">
       <div class="shot"><img src="img/digital-twin.webp" alt="Cutaway 3D view of the AEgIS trap with its magnetic field in colour" width="960" height="540" loading="lazy"></div>
       <div class="copy">
         <p class="where">AEgIS experiment, CERN</p>
@@ -95,24 +101,25 @@
         <dl>
           <dt>The need</dt><dd>Predict how a complex machine will behave without using up time on the real one.</dd>
           <dt>What was delivered</dt><dd>Fast models that combine physics and machine learning, with an interactive 3D view of the machine.</dd>
+          <dt>Result</dt><dd>A working twin that runs in any web browser, open to explore online.</dd>
         </dl>
         <span class="links"><a class="link" href="https://bharat-singh-rawat.github.io/AEgIS_Digital_Twin/">Open the twin</a><a class="link" href="#models" data-show="penning">See it in 3D</a></span>
       </div>
     </article>
 
     <div class="cards">
-      <article class="card"><div class="shot"><img src="img/oris.webp" alt="Ion source with its multi-aperture metal grid" width="582" height="590" loading="lazy"></div>
-        <p class="where">Institute for Plasma Research, India</p><h3>Ion source for space and fusion research</h3><p>Magnetic, electrical and thermal design of a complete source, then building and testing it.</p><span class="links"><a class="link" href="https://doi.org/10.1109/TPS.2021.3121519">Read the paper</a><a class="link" href="#models" data-show="oris">See it in 3D</a></span></article>
-      <article class="card"><div class="shot"><img src="img/fc-array.webp" alt="Row of beam sensors mounted inside a vacuum chamber" width="900" height="415" loading="lazy"></div>
-        <p class="where">Institute for Plasma Research, India</p><h3>Real-time beam monitors</h3><p>Two sensor arrays that show the shape of an ion beam while it runs, inside a vacuum chamber.</p><span class="links"><a class="link" href="https://doi.org/10.1063/5.0117836">Read the paper</a><a class="link" href="#models" data-show="fc-array">See it in 3D</a></span></article>
-      <article class="card"><div class="shot"><img src="img/pybemcs.webp" alt="PY-BEMCS simulation of ions passing through a pair of grids" width="870" height="419" loading="lazy"></div>
-        <p class="where">Free for non-commercial use</p><h3>PY-BEMCS simulation software</h3><p>Simulates ion thrusters and ion sources, and predicts when their metal grids will wear out.</p><a class="link" href="https://github.com/Bharat-Singh-Rawat/PY-BEMCS">View on GitHub</a></article>
-      <article class="card"><div class="shot"><img src="img/ep-space.webp" alt="Interactive Earth view with spacecraft in orbit" width="510" height="511" loading="lazy"></div>
-        <p class="where">Independent R&amp;D, free to explore online</p><h3>EP in Space data explorer</h3><p>An interactive map of electric thrusters flown in space, with the source of each entry.</p><a class="link" href="https://bharat-singh-rawat.github.io/CV/thrusters/">Open the explorer</a></article>
-      <article class="card"><a class="shot" href="traffic/" tabindex="-1" aria-hidden="true"><img src="img/road-friction.webp" alt="" width="672" height="451" loading="lazy"></a>
-        <div><p class="where">Pandit Deendayal Energy University, India</p><h3>Traffic study of busy city roads</h3><p>Video surveys of six-lane roads in Ahmedabad, measuring how roadside stalls, parking, pedestrians and bus stops cut traffic speed and road capacity, compared with a clear stretch.</p><a class="link" href="traffic/">Explore the study</a></div></article>
-      <article class="card"><a class="shot" href="water-treatment/" tabindex="-1" aria-hidden="true"><img src="img/water-plant.webp" alt="" width="538" height="404" loading="lazy"></a>
-        <div><p class="where">L D College of Engineering, India</p><h3>Cleaning industrial wastewater</h3><p>Tuning the Fenton process, iron and hydrogen peroxide, to treat the mixed effluent of a common treatment plant, with a designed series of lab experiments.</p><a class="link" href="water-treatment/">Explore the project</a></div></article>
+      <article class="card" data-tags="physics space"><div class="shot"><img src="img/oris.webp" alt="Ion source with its multi-aperture metal grid" width="582" height="590" loading="lazy"></div>
+        <p class="where">Institute for Plasma Research, India</p><h3>Ion source for space and fusion research</h3><dl><dt>The need</dt><dd>A test bed for studying how ion beams are extracted and carried, for space and fusion work.</dd><dt>What was delivered</dt><dd>Magnetic, electrical and thermal design of a complete source, then building and testing it.</dd><dt>Result</dt><dd>Built, characterised and published in IEEE Transactions on Plasma Science.</dd></dl><span class="links"><a class="link" href="https://doi.org/10.1109/TPS.2021.3121519">Read the paper</a><a class="link" href="#models" data-show="oris">See it in 3D</a></span></article>
+      <article class="card" data-tags="physics"><div class="shot"><img src="img/fc-array.webp" alt="Row of beam sensors mounted inside a vacuum chamber" width="900" height="415" loading="lazy"></div>
+        <p class="where">Institute for Plasma Research, India</p><h3>Real-time beam monitors</h3><dl><dt>The need</dt><dd>See the shape of an ion beam while it runs, inside a vacuum chamber.</dd><dt>What was delivered</dt><dd>Two sensor arrays, one of fixed parallel wires and one of Faraday cups, that map the beam profile live.</dd><dt>Result</dt><dd>Published in AIP Advances.</dd></dl><span class="links"><a class="link" href="https://doi.org/10.1063/5.0117836">Read the paper</a><a class="link" href="#models" data-show="fc-array">See it in 3D</a></span></article>
+      <article class="card" data-tags="software space"><div class="shot"><img src="img/pybemcs.webp" alt="PY-BEMCS simulation of ions passing through a pair of grids" width="870" height="419" loading="lazy"></div>
+        <p class="where">Independent R&amp;D</p><h3>PY-BEMCS simulation software</h3><dl><dt>The need</dt><dd>Predict when the metal grids of an ion thruster or ion source will wear out.</dd><dt>What was delivered</dt><dd>Simulation software for ion thrusters and ion sources.</dd><dt>Result</dt><dd>Open source on GitHub, free for non-commercial use.</dd></dl><a class="link" href="https://github.com/Bharat-Singh-Rawat/PY-BEMCS">View on GitHub</a></article>
+      <article class="card" data-tags="software space"><div class="shot"><img src="img/ep-space.webp" alt="Interactive Earth view with spacecraft in orbit" width="510" height="511" loading="lazy"></div>
+        <p class="where">Independent R&amp;D, free to explore online</p><h3>EP in Space data explorer</h3><dl><dt>The need</dt><dd>One reliable place to see which electric thrusters have flown in space, and on which missions.</dd><dt>What was delivered</dt><dd>An interactive map of the missions around Earth and across the solar system, with the source of each entry.</dd><dt>Result</dt><dd>Free to explore online, with satellite orbits updated every day.</dd></dl><a class="link" href="https://bharat-singh-rawat.github.io/CV/thrusters/">Open the explorer</a></article>
+      <article class="card" data-tags="transport"><a class="shot" href="traffic/" tabindex="-1" aria-hidden="true"><img src="img/road-friction.webp" alt="" width="672" height="451" loading="lazy"></a>
+        <div><p class="where">Pandit Deendayal Energy University, India</p><h3>Traffic study of busy city roads</h3><dl><dt>The need</dt><dd>Find out how much roadside stalls, parking, pedestrians and bus stops slow a busy city road.</dd><dt>What was delivered</dt><dd>Video surveys of six-lane roads in Ahmedabad, with speed, flow and capacity compared against a clear stretch.</dd><dt>Result</dt><dd>Kerbside activity, not traffic volume, cut speed and road capacity sharply. The bus stop made little difference.</dd></dl><a class="link" href="traffic/">Explore the study</a></div></article>
+      <article class="card" data-tags="environment"><a class="shot" href="water-treatment/" tabindex="-1" aria-hidden="true"><img src="img/water-plant.webp" alt="" width="538" height="404" loading="lazy"></a>
+        <div><p class="where">L D College of Engineering, India</p><h3>Cleaning industrial wastewater</h3><dl><dt>The need</dt><dd>Finish treating mixed factory effluent that biological treatment leaves coloured and high in COD.</dd><dt>What was delivered</dt><dd>A designed series of lab experiments tuning the Fenton process, iron and hydrogen peroxide, and a model for choosing the dose.</dd><dt>Result</dt><dd>Nearly all the colour and two thirds of the COD removed at bench scale.</dd></dl><a class="link" href="water-treatment/">Explore the project</a></div></article>
     </div>
 
     <div class="models" id="models">
@@ -195,6 +202,6 @@
 </main>
 
 <footer><div class="wrap"><span>© 2026 BSR Consultants</span><button type="button" id="theme">Switch to dark</button></div></footer>
-<script src="bsr.js?v=20261218c"></script>
+<script src="bsr.js?v=20261220a"></script>
 </body>
 </html>

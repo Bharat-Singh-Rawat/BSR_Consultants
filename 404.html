@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f8">
+<meta name="robots" content="noindex">
+<title>Page not found | BSR Consultants</title>
+<link rel="icon" type="image/png" href="/img/favicon-32.png">
+<script>
+(function () {
+  var p = 'auto'; try { p = localStorage.getItem('cv-theme') || 'auto'; } catch (e) {}
+  var dark = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (dark) document.querySelector('meta[name="theme-color"]').content = '#000000';
+})();
+</script>
+<link rel="stylesheet" href="/bsr.css?v=20261220a">
+<style>
+.lost { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 22px; }
+.lost .mark { height: 2.4rem; margin-bottom: 28px; color: var(--text); }
+.lost h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 16px; }
+.lost p { font-size: 1.2rem; max-width: 30em; margin: 0 auto 30px; }
+.lost .links { justify-content: center; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main class="lost">
+  <svg class="mark" viewBox="2 7.5 33 25" aria-hidden="true"><path d="M15 9H33V31H15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><circle cx="4" cy="20" r="1.5" fill="currentColor" fill-opacity=".3"/><circle cx="12" cy="20" r="2.1" fill="currentColor" fill-opacity=".6"/><circle class="dot" cx="25" cy="20" r="3.2"/></svg>
+  <h1>Page not found.</h1>
+  <p>The page you asked for has moved or never existed. Everything we do starts from the home page.</p>
+  <a class="btn" href="/">Go to the home page</a>
+  <span class="links"><a class="link" href="/#projects">Projects</a><a class="link" href="/#services">Services</a><a class="link" href="/#contact">Contact us</a></span>
+</main>
+</body>
+</html>

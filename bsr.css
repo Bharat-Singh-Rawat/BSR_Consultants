@@ -191,3 +191,15 @@ footer button { font: inherit; color: var(--link); background: none; border: 0; 
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 [hidden] { display: none !important; }
+
+/* project filter (shown by bsr.js) and shared helpers */
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.filter-row { text-align: center; margin: -28px 0 56px; }
+.filter { margin-bottom: 0; }
+.card dl { max-width: 34em; margin-bottom: 4px; }
+.card dt { font-size: .92rem; }
+.card dd { margin-bottom: 12px; }
+@media (max-width: 600px) {
+  .filter-row { margin: -24px 0 40px; }
+}
