@@ -141,11 +141,10 @@ nav .home{flex:none}
 <section id="top">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="eye">Water treatment project, Environmental Management, 2025</p>
+    <p class="eye">Industrial wastewater project, 2025</p>
     <h1>Iron, peroxide, clearer water</h1>
     <p class="pitch">Tuning the Fenton process to treat the mixed industrial wastewater that conventional plants struggle to finish.</p>
     <div class="ctas"><a class="btn" href="#model">Try the model</a><a href="#results">See the results</a></div>
-    <p class="by">Rawat Bharatsingh Bhupendrasingh, guided by Prof. Huma Syed<br>L D College of Engineering, Gujarat Technological University</p>
   </div>
 </section>
 
@@ -178,7 +177,7 @@ nav .home{flex:none}
       <li class="key"><b>Fenton catalytic reactors</b>Acid, ferrous sulfate and peroxide are dosed here</li>
       <li class="late">Neutralisation with lime</li><li class="late">Ballasted sand filters</li><li class="late">Final discharge</li>
     </ol>
-    <p class="note">Simplified from the flow diagram in Figure 7.4 of the project report.</p>
+    <p class="note">Simplified from the plant’s process flow diagram.</p>
   </div>
 </div></section>
 
@@ -201,7 +200,7 @@ nav .home{flex:none}
     <div class="ph" id="ph"></div>
     <p class="note">Together with earlier studies, this set the range for the main experiment: pH 2.5 to 3.5.</p>
   </div>
-  <figure class="up"><div class="photo"><img src="img/bottles.jpg" alt="Five sample bottles: four pale straw-coloured, the last deep orange" width="900" height="675"></div><figcaption>Samples from the pH trial (Figure 6.1).</figcaption></figure>
+  <figure class="up"><div class="photo"><img src="img/bottles.jpg" alt="Five sample bottles: four pale straw-coloured, the last deep orange" width="900" height="675"></div><figcaption>Samples from the pH trial.</figcaption></figure>
 </div></section>
 
 <section id="design" class="alt"><div class="wrap">
@@ -252,7 +251,7 @@ nav .home{flex:none}
 </section>
 
 <section id="context" class="alt"><div class="wrap">
-  <header class="head up"><p class="eye">In context</p><h2>How it compares with earlier work.</h2><p>COD removal reported in the studies the project reviews. Effluents and methods differ, so read it as context, not a ranking.</p></header>
+  <header class="head up"><p class="eye">In context</p><h2>How it compares with earlier work.</h2><p>COD removal reported in published Fenton studies. Effluents and methods differ, so read it as context, not a ranking.</p></header>
   <div class="lit" id="lit"></div>
 </div></section>
 
@@ -274,8 +273,8 @@ nav .home{flex:none}
 </main>
 
 <footer><div class="wrap">
-  <p><b>Optimization of operating parameters of catalytic Fenton process for CETP wastewater using Box-Behnken method</b><br>Rawat Bharatsingh Bhupendrasingh. M.E. thesis, Gujarat Technological University, April 2025.</p>
-  <p>Environmental Engineering Department, L D College of Engineering, Ahmedabad. Statistical design and analysis in Stat-Ease 360. Reference numbers follow the project report.</p>
+  <p><b>Optimising the catalytic Fenton process for CETP wastewater with a Box-Behnken design</b><br>Bench-scale treatability study on effluent from a common effluent treatment plant in Gujarat, India, 2025.</p>
+  <p>Laboratory work at the Environmental Engineering Department, L D College of Engineering, Ahmedabad. Statistical design and analysis in Stat-Ease 360.</p>
 </div></footer>
 
 <script>
@@ -286,7 +285,7 @@ let C={};const readC=()=>{for(const k of ['bg','card','alt','ink','muted','line'
 readC();
 const rgb=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`,mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-/* ---- thesis data ---- */
+/* ---- project data ---- */
 const model=(a,b,c)=>63.96+.4438*a+.885*b-.2488*c-.065*a*b+.1425*a*c-.33*b*c+.7612*a*a+1.01*b*b+.3863*c*c;
 const RAW=2946.95,fe=a=>1500+200*a,ho=b=>1000+150*b,ph=c=>3+.5*c;
 const runs=[[-1,-1,0,64.33,230],[1,-1,0,65.35,155],[-1,1,0,66.24,123],[1,1,0,67,131],[-1,0,-1,65,225],[1,0,-1,65.6,223],[-1,0,1,64.33,228],[1,0,1,65.5,222],[0,-1,-1,64.45,272],[0,1,-1,66.87,310],[0,-1,1,64.5,206],[0,1,1,65.6,248],[0,0,0,63.96,209.8]];
@@ -296,7 +295,7 @@ const centre=[64,63.9,64,64,63.9];
 $('res').innerHTML=[['COD removed','67.8','860 mg/L','about 277 mg/L',32.2,'var(--rust)'],['Colour removed','95.8','2850 Pt-Co','118 Pt-Co',4.1,'var(--rust)'],['Total organic carbon removed','54.4','305 mg/L','139 mg/L',45.6,'var(--rust)']].map(r=>`<div class="card up"><h3>${r[0]}</h3><b>${r[1]}<small>%</small></b><div class="ba"><div><span>Before</span><span>${r[2]}</span></div><i style="--w:100%;background:${r[5]}"></i><div><span>After</span><span>${r[3]}</span></div><i style="--w:${r[4]}%;background:var(--blue)"></i></div></div>`).join('');
 $('ph').innerHTML=[[2,345],[3,265],[4,367],[5,370],[6,531]].map(([p,v])=>`<div class="${p==3?'best':''}"><span>pH ${p}</span><i style="--w:${v/5.31}%">${v}</i></div>`).join('');
 $('fbars').innerHTML=[['Peroxide',1168.84],['Peroxide²',799.25],['Iron²',455.16],['Iron',293.86],['pH²',117.18],['pH',92.34],['Peroxide × pH',81.26],['Iron × pH',15.15],['Iron × perox.',3.15,1]].map(r=>`<div class="${r[2]?'no':''}"><span>${r[0]}</span><i style="--w:${r[1]/11.69}%"></i><span>${r[1]}</span></div>`).join('');
-$('lit').innerHTML=[['Reactive Red 2 dye, 2017 [12]',99,'over 99%'],['Textile, solar photo-Fenton, 2024 [16]',85],['Raw textile wastewater, 2019 [9]',84.6],['Textile dyes, 2002 [17]',82],['Reactive azo dye, 2015 [10]',78.6],['Tannery, electrochemical, 2024 [15]',74],['Simulated textile wastewater [6]',73.9],['This project: mixed CETP effluent',67.8],['Winery wastewater [11]',57.2]].map(r=>`<div class="${r[0][0]=='T'&&r[0][1]=='h'?'me':''}"><span>${r[0]}</span><i style="--w:${r[1]}%">${r[2]||r[1]+'%'}</i></div>`).join('');
+$('lit').innerHTML=[['Reactive Red 2 dye, 2017',99,'over 99%'],['Textile, solar photo-Fenton, 2024',85],['Raw textile wastewater, 2019',84.6],['Textile dyes, 2002',82],['Reactive azo dye, 2015',78.6],['Tannery, electrochemical, 2024',74],['Simulated textile wastewater',73.9],['This project: mixed CETP effluent',67.8],['Winery wastewater',57.2]].map(r=>`<div class="${r[0][0]=='T'&&r[0][1]=='h'?'me':''}"><span>${r[0]}</span><i style="--w:${r[1]}%">${r[2]||r[1]+'%'}</i></div>`).join('');
 $('track').innerHTML=[['site','Collecting the sample','Taken at the plant, from the identified source.'],['ph','Measuring the starting pH','The raw sample read close to pH 7.9.'],['feso4','Ferrous sulfate','98% pure. It supplies the iron catalyst.'],['h2o2','Hydrogen peroxide','70% strength, the source of hydroxyl radicals.'],['adjust','Adjusting the pH','Sulfuric acid brings each beaker to its target.'],['dose','Dosing the peroxide','The reaction starts here.'],['mix','Mixing','Jar test stirred at 250 rpm for 45 minutes.'],['sludge','Sludge settling','Lime neutralises the water and iron sludge drops out.'],['runs','All the treated samples','Results of the dose combinations in the design.']].map(r=>`<figure><img src="img/${r[0]}.jpg" alt="${r[1]}" loading="lazy"><figcaption><h3>${r[1]}</h3>${r[2]}</figcaption></figure>`).join('');
 
 /* ---- canvas helpers ---- */
